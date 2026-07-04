@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1200" viewBox="0 0 1900 1200">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+.title{font:700 36px Arial,Helvetica,sans-serif;fill:#111827}.subtitle{font:500 20px Arial,Helvetica,sans-serif;fill:#374151}.label{font:500 22px Arial,Helvetica,sans-serif;fill:#111827}.small{font:500 17px Arial,Helvetica,sans-serif;fill:#374151}.wire{stroke:#111827;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}.blue{stroke:#2563eb;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}.green{stroke:#059669;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}.orange{stroke:#ea580c;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}.red{stroke:#dc2626;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}.box{fill:#f8fafc;stroke:#111827;stroke-width:3;rx:18}.soft{fill:#f3f4f6;stroke:#374151;stroke-width:2;rx:14}.pin{fill:#e5e7eb;stroke:#111827;stroke-width:2}.note{fill:#eff6ff;stroke:#2563eb;stroke-width:2;rx:16}.warn{fill:#fff7ed;stroke:#ea580c;stroke-width:2;rx:16}
+</style>
+<defs>
+<marker id="arrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth"><path d="M2,2 L12,7 L2,12 z" fill="#111827" /></marker>
+<marker id="arrowOrange" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth"><path d="M2,2 L12,7 L2,12 z" fill="#ea580c" /></marker>
+<marker id="arrowGreen" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth"><path d="M2,2 L12,7 L2,12 z" fill="#059669" /></marker>
+<marker id="arrowBlue" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth"><path d="M2,2 L12,7 L2,12 z" fill="#2563eb" /></marker>
+<marker id="arrowRed" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth"><path d="M2,2 L12,7 L2,12 z" fill="#dc2626" /></marker>
+</defs>
+<text x="950" y="70" class="title" text-anchor="middle">Breadboard-Style Block Wiring Diagram</text>
+<text x="950" y="112" class="subtitle" text-anchor="middle">Separated signal lanes with clear labels for beginner wiring</text>
+<rect x="95" y="220" width="370" height="620" class="soft"/>
+<text x="280" y="270" class="label" text-anchor="middle">NI USB-6001 DAQ</text>
+<circle cx="155" cy="330" r="17" class="pin"/>
+<text x="200" y="337" class="small" text-anchor="start">AO0: V2 output</text>
+<circle cx="155" cy="450" r="17" class="pin"/>
+<text x="200" y="457" class="small" text-anchor="start">AO1: V3 correction</text>
+<circle cx="155" cy="570" r="17" class="pin"/>
+<text x="200" y="577" class="small" text-anchor="start">AI0: Vo monitor</text>
+<circle cx="155" cy="760" r="17" class="pin"/>
+<text x="200" y="767" class="small" text-anchor="start">GND: Common ground</text>
+<rect x="650" y="260" width="360" height="500" class="box"/>
+<text x="830" y="310" class="label" text-anchor="middle">TLC272 Difference Amp</text>
+<text x="695" y="390" class="small" text-anchor="start">Pin 3: + input / V2 side</text>
+<text x="695" y="465" class="small" text-anchor="start">Pin 2: − input / V3 side</text>
+<text x="695" y="540" class="small" text-anchor="start">Pin 1: Vo output</text>
+<text x="695" y="615" class="small" text-anchor="start">Pin 8: +5 V</text>
+<text x="695" y="685" class="small" text-anchor="start">Pin 4: GND</text>
+<rect x="1230" y="260" width="360" height="500" class="box"/>
+<text x="1410" y="310" class="label" text-anchor="middle">555 Timer</text>
+<text x="1275" y="390" class="small" text-anchor="start">Pin 5: CTRL from Vo</text>
+<text x="1275" y="465" class="small" text-anchor="start">Pin 3: OUT</text>
+<text x="1275" y="540" class="small" text-anchor="start">Pins 8/4: +5 V</text>
+<text x="1275" y="615" class="small" text-anchor="start">Pin 1: GND</text>
+<text x="1275" y="690" class="small" text-anchor="start">Pins 2/6/7: timing network</text>
+<rect x="1660" y="395" width="170" height="220" class="soft"/>
+<text x="1745" y="445" class="label" text-anchor="middle">Load</text>
+<text x="1685" y="500" class="small" text-anchor="start">R1 = 56 Ω</text>
+<text x="1685" y="540" class="small" text-anchor="start">8 Ω speaker</text>
+<line x1="172" y1="330" x2="650" y2="390" class="orange" marker-end="url(#arrowOrange)"/>
+<text x="500" y="255" class="small" text-anchor="middle">AO0 → V2</text>
+<line x1="172" y1="450" x2="650" y2="465" class="orange" marker-end="url(#arrowOrange)"/>
+<text x="500" y="405" class="small" text-anchor="middle">AO1 → V3</text>
+<line x1="1010" y1="540" x2="1230" y2="390" class="green" marker-end="url(#arrowGreen)"/>
+<text x="1110" y="435" class="small" text-anchor="middle">Vo to 555 Pin 5</text>
+<polyline points="1010,540 1060,540 1060,880 155,880 155,570" class="green" marker-end="url(#arrowGreen)"/>
+<text x="600" y="820" class="small" text-anchor="middle">Vo feedback → AI0 monitor</text>
+<line x1="1590" y1="465" x2="1660" y2="465" class="wire" marker-end="url(#arrow)"/>
+<text x="1625" y="445" class="small" text-anchor="middle">Pin 3 output</text>
+<polyline points="155,760 580,760 580,945 830,945 830,760" class="blue" marker-end="url(#arrowBlue)"/>
+<polyline points="830,945 1410,945 1410,760" class="blue"/>
+<text x="1120" y="975" class="small" text-anchor="middle">Common ground bus: DAQ GND, TLC272 Pin 4, 555 Pin 1</text>
+<rect x="810" y="145" width="600" height="70" class="note"/>
+<text x="1110" y="190" class="small" text-anchor="middle">External +5 V supply powers TLC272 Pin 8 and 555 Pins 8/4</text>
+<line x1="830" y1="215" x2="830" y2="260" class="red" marker-end="url(#arrowRed)"/>
+<line x1="1410" y1="215" x2="1410" y2="260" class="red" marker-end="url(#arrowRed)"/>
+<rect x="1230" y="790" width="360" height="100" class="note"/>
+<text x="1260" y="830" class="small" text-anchor="start">555 timing network: R2 = 100 kΩ, R3 = 100 kΩ, C1 = 0.1 µF</text>
+<rect x="520" y="1015" width="860" height="100" class="warn"/>
+<text x="950" y="1055" class="label" text-anchor="middle">Power off wiring first. Verify common ground before running the VI.</text>
+<text x="950" y="1088" class="small" text-anchor="middle">Check AO0, AO1, and AI0 with a multimeter before full oscillator testing.</text>
+</svg>

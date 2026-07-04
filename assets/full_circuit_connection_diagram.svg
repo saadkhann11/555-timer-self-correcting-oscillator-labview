@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1200" viewBox="0 0 2000 1200">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <style>
+    .title { font: 700 36px Arial, Helvetica, sans-serif; fill: #111827; }
+    .subtitle { font: 500 20px Arial, Helvetica, sans-serif; fill: #374151; }
+    .label { font: 500 22px Arial, Helvetica, sans-serif; fill: #111827; }
+    .small { font: 500 17px Arial, Helvetica, sans-serif; fill: #374151; }
+    .tiny { font: 500 14px Arial, Helvetica, sans-serif; fill: #374151; }
+    .wire { stroke: #111827; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .thin { stroke: #111827; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .blue { stroke: #2563eb; fill: none; }
+    .green { stroke: #059669; fill: none; }
+    .orange { stroke: #ea580c; fill: none; }
+    .red { stroke: #dc2626; fill: none; }
+    .box { fill: #f8fafc; stroke: #111827; stroke-width: 3; rx: 18; }
+    .soft { fill: #f3f4f6; stroke: #374151; stroke-width: 2; rx: 14; }
+    .pin { fill: #e5e7eb; stroke: #111827; stroke-width: 2; }
+    .note { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; rx: 16; }
+    .warn { fill: #fff7ed; stroke: #ea580c; stroke-width: 2; rx: 16; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L12,7 L2,12 z" fill="#111827" />
+    </marker>
+    <marker id="arrowBlue" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L12,7 L2,12 z" fill="#2563eb" />
+    </marker>
+  </defs>
+<text x="1000" y="70" class="title" text-anchor="middle">Full Self-Correcting 555 Oscillator Connection Diagram</text>
+<text x="1000" y="112" class="subtitle" text-anchor="middle">NI USB-6001 + LabVIEW + TLC272 difference amplifier + 555 timer oscillator</text>
+<rect x="90" y="210" width="420" height="520" class="box"/>
+<text x="300" y="260" class="label" text-anchor="middle">NI USB-6001 DAQ</text>
+<text x="140" y="330" class="label" text-anchor="start">AO0 → V2</text>
+<text x="140" y="430" class="label" text-anchor="start">AO1 → V3</text>
+<text x="140" y="530" class="label" text-anchor="start">AI0 ← Vo / 555 Pin 5</text>
+<text x="140" y="630" class="label" text-anchor="start">GND ↔ Circuit GND</text>
+<rect x="90" y="820" width="420" height="240" class="soft"/>
+<text x="300" y="865" class="label" text-anchor="middle">LabVIEW VI</text>
+<text x="130" y="915" class="small" text-anchor="start">Inputs: Setpoint, V2</text>
+<text x="130" y="955" class="small" text-anchor="start">Compute: V3 = V2 − Setpoint</text>
+<text x="130" y="995" class="small" text-anchor="start">Display: AI0, Error, History</text>
+<rect x="690" y="250" width="500" height="430" class="box"/>
+<text x="940" y="300" class="label" text-anchor="middle">TLC272 Difference Amplifier</text>
+<text x="730" y="365" class="small" text-anchor="start">Inputs: V2 and V3</text>
+<text x="730" y="410" class="small" text-anchor="start">Resistors: R4–R7 = 56 kΩ</text>
+<text x="730" y="455" class="small" text-anchor="start">Output: Vo = V2 − V3</text>
+<text x="730" y="500" class="small" text-anchor="start">Optional: 10 µF from Pin 3 to GND</text>
+<rect x="1390" y="250" width="500" height="430" class="box"/>
+<text x="1640" y="300" class="label" text-anchor="middle">555 Astable / VCO Stage</text>
+<text x="1430" y="365" class="small" text-anchor="start">Pin 8, 4: +5 V</text>
+<text x="1430" y="410" class="small" text-anchor="start">Pin 1: GND</text>
+<text x="1430" y="455" class="small" text-anchor="start">Pin 5: control voltage from TLC272</text>
+<text x="1430" y="500" class="small" text-anchor="start">R2 = 100 kΩ, R3 = 100 kΩ</text>
+<text x="1430" y="545" class="small" text-anchor="start">C1 = 0.1 µF</text>
+<text x="1430" y="590" class="small" text-anchor="start">Pin 3: output to speaker/load</text>
+<rect x="1390" y="820" width="500" height="170" class="soft"/>
+<text x="1640" y="875" class="label" text-anchor="middle">Output Load</text>
+<text x="1430" y="930" class="small" text-anchor="start">8 Ω speaker through R1 = 56 Ω</text>
+<line x1="510" y1="330" x2="690" y2="360" class="wire" marker-end="url(#arrow)"/>
+<text x="545" y="315" class="small" text-anchor="start">AO0 / V2</text>
+<line x1="510" y1="430" x2="690" y2="420" class="wire" marker-end="url(#arrow)"/>
+<text x="545" y="455" class="small" text-anchor="start">AO1 / V3</text>
+<line x1="1190" y1="455" x2="1390" y2="455" class="wire" marker-end="url(#arrow)"/>
+<text x="1250" y="430" class="small" text-anchor="start">Vo to Pin 5</text>
+<polyline points="1390,520 1280,520 1280,530 510,530" class="wire" marker-end="url(#arrow)"/>
+<text x="1040" y="560" class="small" text-anchor="middle">AI0 monitors actual control voltage</text>
+<polyline points="510,630 640,630 640,720 1820,720 1820,680" class="wire"/>
+<text x="1220" y="755" class="small" text-anchor="middle">Common ground is mandatory</text>
+<line x1="1640" y1="680" x2="1640" y2="820" class="wire" marker-end="url(#arrow)"/>
+<text x="1660" y="755" class="small" text-anchor="start">Pin 3 output</text>
+<rect x="690" y="820" width="500" height="240" class="note"/>
+<text x="940" y="865" class="label" text-anchor="middle">Control Goal</text>
+<text x="730" y="920" class="small" text-anchor="start">Keep 555 Pin 5 voltage equal to Setpoint.</text>
+<text x="730" y="960" class="small" text-anchor="start">If V2 changes, LabVIEW changes V3.</text>
+<text x="730" y="1000" class="small" text-anchor="start">Ideal: AI0 measured voltage ≈ Setpoint.</text>
+</svg>
