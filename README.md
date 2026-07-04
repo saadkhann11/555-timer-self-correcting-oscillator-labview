@@ -4,11 +4,6 @@ A beginner-friendly engineering project that demonstrates a **self-correcting 55
 
 The goal is to keep the 555 timer control voltage at a selected reference/setpoint even when the input voltage `V2` changes. LabVIEW calculates and outputs a correction voltage `V3`, then monitors the op-amp output through analog input `AI0`.
 
-## Repository Information
-
-**Recommended repository name:** `555-timer-self-correcting-oscillator-labview`
-
-**GitHub description:** LabVIEW-controlled self-correcting 555 timer oscillator using an NI USB-6001 DAQ, TLC272 difference amplifier, and feedback monitoring to keep the 555 control voltage stable.
 
 ## Features
 
